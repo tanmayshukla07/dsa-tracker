@@ -1,0 +1,484 @@
+[06-04-2026 18:41] Tanmay Shukla: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0f0f13;
+    color: #e2e8f0;
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 6px;
+    color: #a78bfa;
+  }
+
+  .date {
+    text-align: center;
+    font-size: 11px;
+    color: #475569;
+    margin-bottom: 28px;
+  }
+
+  .streak {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 4px;
+  }
+
+  .streak-label {
+    text-align: center;
+    font-size: 11px;
+    color: #475569;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: #18181f;
+    border: 1px solid #1e1e2e;
+    border-radius: 12px;
+    padding: 18px;
+    max-width: 420px;
+    margin: 0 auto 12px;
+  }
+
+  .card label {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: #0f0f13;
+    border: 1px solid #1e1e2e;
+    border-radius: 8px;
+    color: #e2e8f0;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: 'Space Mono', monospace;
+    outline: none;
+    margin-bottom: 12px;
+  }
+
+  input[type="text"]:focus {
+    border-color: #7c3aed;
+  }
+
+  .checkrow {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .check-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #1e1e2e;
+    background: #0f0f13;
+    color: #64748b;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .check-btn.active {
+    background: rgba(16,185,129,0.15);
+    border-color: #10b981;
+    color: #10b981;
+  }
+
+  .btn-log {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    margin: 0 auto 28px;
+    padding: 12px;
+    background: #7c3aed;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-log:hover { opacity: 0.85; }
+
+  .history-title {
+    max-width: 420px;
+    margin: 0 auto 10px;
+    font-size: 11px;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .entry {
+    background: #18181f;
+    border: 1px solid #1e1e2e;
+    border-radius: 10px;
+    padding: 14px 16px;
+    max-width: 420px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-left { flex: 1; min-width: 0; }
+
+  .entry-day {
+    font-size: 10px;
+    color: #475569;
+    margin-bottom: 3px;
+  }
+
+  .entry-topic {
+    font-size: 14px;
+    font-weight: 700;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .entry-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .badge.done { background: rgba(16,185,129,0.15); color: #10b981; }
+  .badge.miss { background: rgba(244,63,94,0.1); color: #f43f5e; }
+
+  .del-btn {
+    background: transparent;
+    border: none;
+    color: #334155;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .del-btn:hover { color: #f43f5e; }
+
+  .empty {
+    text-align: center;
+    color: #334155;
+    font-size: 13px;
+    padding: 24px 0;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .controls {
+    max-width: 420px;
+    margin: 0 auto 18px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .small-btn {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+  .filters {
+    max-width: 420px;
+    margin: 0 auto 12px;
+    display:flex; gap:8px; align-items:center; justify-content:space-between;
+  }
+  .summary {
+    max-width: 420px;
+    margin: 0 auto 12px;
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+[06-04-2026 18:41] Tanmay Shukla: <h1>⚡ DSA Tracker</h1>
+<div class="date" id="dateEl"></div>
+
+<div class="streak" id="streakEl">0🔥</div>
+<div class="streak-label">day streak</div>
+
+<div class="card">
+  <label>Question Topic</label>
+  <input type="text" id="topicInput" placeholder="e.g. Linked List, Arrays...">
+  <label>Short Description (optional)</label>
+  <input type="text" id="descInput" placeholder="e.g. solved 2 problems, watched lecture...">
+
+  <label>Tags (comma separated)</label>
+  <input type="text" id="tagsInput" placeholder="e.g. graph, dp, revision">
+
+  <label>Mark as done</label>
+  <div class="checkrow">
+    <div class="check-btn" id="qBtn" onclick="toggle('q')">📝 Question</div>
+    <div class="check-btn" id="lBtn" onclick="toggle('l')">🎥 Lecture</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn-log" id="logBtn" onclick="logEntry()">LOG DAY →</button>
+  <button class="small-btn" onclick="exportJSON()">Export JSON</button>
+  <button class="small-btn" onclick="importPrompt()">Import JSON</button>
+  <button class="small-btn" onclick="clearAll()">Clear</button>
+</div>
+
+<div class="filters">
+  <div style="flex:1">
+    <label style="font-size:10px;color:#64748b;display:block;margin-bottom:4px">Filter by tag</label>
+    <input type="text" id="filterTag" placeholder="tag name" style="width:100%;padding:8px;border-radius:8px;background:#0f0f13;border:1px solid #1e1e2e;color:#e2e8f0;font-family:'Space Mono'">
+  </div>
+  <div style="width:120px">
+    <label style="font-size:10px;color:#64748b;display:block;margin-bottom:4px">Status</label>
+    <select id="filterStatus" style="width:100%;padding:8px;border-radius:8px;background:#0f0f13;border:1px solid #1e1e2e;color:#e2e8f0;font-family:'Space Mono'">
+      <option value="all">All</option>
+      <option value="both">Both Done</option>
+      <option value="missed">Missed Any</option>
+      <option value="question">Question Done</option>
+      <option value="lecture">Lecture Done</option>
+    </select>
+  </div>
+</div>
+
+<div class="summary" id="summaryEl"></div>
+
+<div class="history-title">History</div>
+<div id="historyEl"></div>
+
+<script>
+  let entries = JSON.parse(localStorage.getItem('dsa_v2') || '[]');
+  let qDone = false, lDone = false;
+  let editingId = null;
+
+  function toggle(t) {
+    if (t === 'q') {
+      qDone = !qDone;
+      document.getElementById('qBtn').classList.toggle('active', qDone);
+    } else {
+      lDone = !lDone;
+      document.getElementById('lBtn').classList.toggle('active', lDone);
+    }
+  }
+
+  function logEntry() {
+    const topic = document.getElementById('topicInput').value.trim();
+    if (!topic) { alert('Please enter a topic first.'); return; }
+
+    const desc = document.getElementById('descInput').value.trim();
+    const tags = document.getElementById('tagsInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const today = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+
+    // prevent duplicate entries for same date unless editing
+    if (!editingId && entries.some(e => e.date === today)) {
+      if (!confirm('An entry for today already exists. Add another?')) return;
+    }
+
+    if (editingId) {
+      // edit existing
+      const idx = entries.findIndex(e=>e.id===editingId);
+      if (idx!==-1) {
+        entries[idx] = { ...entries[idx], topic, desc, tags, q: qDone, l: lDone, editedAt: Date.now() };
+      }
+      editingId = null;
+      document.getElementById('logBtn').textContent = 'LOG DAY →';
+    } else {
+      entries.unshift({
+        id: Date.now(),
+        date: today,
+        iso: new Date().toISOString(),
+        dayNum: entries.length + 1,
+        topic,
+        desc,
+        tags,
+        q: qDone,
+        l: lDone
+      });
+    }
+
+  localStorage.setItem('dsa_v2', JSON.stringify(entries));
+
+    document.getElementById('topicInput').value = '';
+    qDone = false; lDone = false;
+    document.getElementById('qBtn').classList.remove('active');
+    document.getElementById('lBtn').classList.remove('active');
+
+    render();
+  }
+
+  function del(id) {
+    entries = entries.filter(e => e.id !== id);
+    entries.forEach((e, i) => e.dayNum = entries.length - i);
+    localStorage.setItem('dsa_v2', JSON.stringify(entries));
+    render();
+  }
+
+  function calcStreak() {
+    // streak counts consecutive entries from newest where both tasks done
+    let s = 0;
+    for (const e of entries) {
+      if (e.q && e.l) s++;
+      else break;
+    }
+    return s;
+  }
+
+  function render() {
+    document.getElementById('streakEl').textContent = calcStreak() + '🔥';
+
+    const h = document.getElementById('historyEl');
+    if (!entries.length) {
+      h.innerHTML = '<div class="empty">No entries yet. Start tracking! 💪</div>';
+      document.getElementById('summaryEl').textContent = '';
+      return;
+    }
+
+    // apply filters
+    const tagFilter = (document.getElementById('filterTag').value || '').trim().toLowerCase();
+    const statusFilter = document.getElementById('filterStatus').value;
+
+    const filtered = entries.filter(e=>{
+      if (tagFilter) {
+        if (!e.tags || !e.tags.some(t=>t.toLowerCase().includes(tagFilter))) return false;
+      }
+      if (statusFilter && statusFilter!=='all') {
+        if (statusFilter==='both' && !(e.q && e.l)) return false;
+        if (statusFilter==='missed' && (e.q && e.l)) return false;
+        if (statusFilter==='question' && !e.q) return false;
+        if (statusFilter==='lecture' && !e.l) return false;
+      }
+      return true;
+    });
+
+    // summary
+    const total = entries.length;
+    const bothDone = entries.filter(e=>e.q && e.l).length;
+    const qDoneCount = entries.filter(e=>e.q).length;
+    const lDoneCount = entries.filter(e=>e.l).length;
+    document.getElementById('summaryEl').textContent = `Total: ${total} · Both done: ${bothDone} · Question: ${qDoneCount} · Lecture: ${lDoneCount}`;
+
+    h.innerHTML = filtered.map(e => `
+      <div class="entry">
+        <div class="entry-left">
+          <div class="entry-day">DAY ${e.dayNum} · ${e.date}${e.editedAt? ' · edited':''}</div>
+          <div class="entry-topic">${escapeHtml(e.topic)}</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:6px">${escapeHtml(e.desc||'')}</div>
+          <div class="entry-badges">
+            <span class="badge ${e.q ? 'done' : 'miss'}">${e.q ? '✓' : '✗'} Question</span>
+            <span class="badge ${e.l ? 'done' : 'miss'}">${e.l ? '✓' : '✗'} Lecture</span>
+            ${e.tags && e.tags.length? '<span style="margin-left:6px;font-size:11px;color:#94a3b8">Tags: '+e.tags.map(t=>escapeHtml(t)).join(', ')+'</span>' : ''}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="small-btn" onclick="startEdit(${e.id})">Edit</button>
+          <button class="del-btn" onclick="del(${e.id})">🗑</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function startEdit(id){
+    const e = entries.find(x=>x.id===id);
+    if (!e) return;
+    editingId = id;
+    document.getElementById('topicInput').value = e.topic || '';
+    document.getElementById('descInput').value = e.desc || '';
+    document.getElementById('tagsInput').value = e.tags? e.tags.join(', '): '';
+    qDone = !!e.q; lDone = !!e.l;
+    document.getElementById('qBtn').classList.toggle('active', qDone);
+    document.getElementById('lBtn').classList.toggle('active', lDone);
+    document.getElementById('logBtn').textContent = 'Save';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function exportJSON(){
+    const dataStr = JSON.stringify(entries, null, 2);
+    const blob = new Blob([dataStr], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'dsa-tracker.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+
+  function importPrompt(){
+    const txt = prompt('Paste JSON here to import (this will append).');
+    if (!txt) return;
+    try{
+      const imported = JSON.parse(txt);
+      if (!Array.isArray(imported)) throw new Error('Expected array');
+      // assign ids if missing
+      for (const it of imported){
+        if (!it.id) it.id = Date.now() + Math.random();
+        entries.unshift(it);
+      }
+      entries.forEach((e,i)=> e.dayNum = entries.length - i);
+      localStorage.setItem('dsa_v2', JSON.stringify(entries));
+      render();
+    }catch(err){ alert('Invalid JSON: '+err.message); }
+  }
+
+  function clearAll(){
+    if (!confirm('Clear all entries? This cannot be undone.')) return;
+    entries = [];
+    localStorage.removeItem('dsa_v2');
+    render();
+  }
+
+  // wire filters
+  document.getElementById('filterTag').addEventListener('input', render);
+  document.getElementById('filterStatus').addEventListener('change', render);
+
+  document.getElementById('dateEl').textContent =
+    new Date().toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+  render();
+</script>
+</body>
+</html>
